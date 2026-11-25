@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useTransition } from 'react';
+import { isQuietHours } from '@/lib/quiet-hours';
 
 /**
  * Keeps a server-rendered page current: re-fetches its data every `seconds` while the tab is
@@ -23,7 +24,7 @@ export function LiveUpdates({ updatedAt, seconds = 60 }: { updatedAt: string; se
       start(() => router.refresh());
     };
     const tick = setInterval(() => {
-      if (document.visibilityState === 'visible') refresh();
+      if (document.visibilityState === 'visible' && !isQuietHours()) refresh();
     }, seconds * 1000);
     const onShow = () => {
       if (document.visibilityState === 'visible' && Date.now() - last.current > 30_000) refresh();

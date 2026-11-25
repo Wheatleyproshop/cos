@@ -3,8 +3,11 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { NotificationItem } from '@/lib/services/notifications';
+import { isQuietHours } from '@/lib/quiet-hours';
 
-const POLL_MS = 20_000;
+/** Every 30 s while COS is on screen; every 10 min in a background tab with desktop alerts on. Never overnight, so the database can sleep. */
+const POLL_MS = 30_000;
+const HIDDEN_POLL_MS = 10 * 60_000;
 
 export function ServiceWorker() {
   useEffect(() => {
@@ -49,7 +52,15 @@ export function NotificationBell() {
   useEffect(() => {
     setPerm(typeof Notification === 'undefined' ? 'unsupported' : Notification.permission);
     void load();
-    const t = setInterval(() => document.visibilityState !== 'hidden' || perm === 'granted' ? load() : undefined, POLL_MS);
+    let lastHidden = Date.now();
+    const t = setInterval(() => {
+      if (isQuietHours()) return;
+      if (document.visibilityState !== 'hidden') return void load();
+      if (perm === 'granted' && Date.now() - lastHidden >= HIDDEN_POLL_MS) {
+        lastHidden = Date.now();
+        void load();
+      }
+    }, POLL_MS);
     const onDoc = (e: MouseEvent) => box.current && !box.current.contains(e.target as Node) && setOpen(false);
     document.addEventListener('mousedown', onDoc);
     return () => {
