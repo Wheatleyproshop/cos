@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { TeamSetupForm } from '@/components/team-setup-form';
 import { PageHeader } from '@/components/views';
 import { hasRole, requireStaff } from '@/lib/auth';
-import { money } from '@/lib/format';
+import { moneyShort as money } from '@/lib/format';
 import { DEFAULT_TEAM_TERMS, isOpen, listTeamOrders, londonToday, MAX_TEAM_ITEMS } from '@/lib/services/team-orders';
 import { createTeamOrderAction } from './actions';
 

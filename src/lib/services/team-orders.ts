@@ -4,7 +4,7 @@ import { systemDb, withTenant } from '@/db';
 import { auditEvents, customers, organisations, orders, teamOrders, type Organisation, type TeamItem, type TeamOrder } from '@/db/schema';
 import { recordEvent } from '../audit';
 import { LOGO_TYPES } from '../ball-print';
-import { money, parseMoneyToPence } from '../format';
+import { moneyShort as money, parseMoneyToPence } from '../format';
 import { storage } from '../storage';
 import { newToken } from '../tokens';
 import { readImage } from './ball-printing';

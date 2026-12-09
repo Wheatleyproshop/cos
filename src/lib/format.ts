@@ -5,6 +5,13 @@ export function money(pence: number | null | undefined): string {
   return value.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' });
 }
 
+/** Like `money`, but whole pounds drop the pence: £50, £5, £49.99. */
+export function moneyShort(pence: number | null | undefined): string {
+  const p = pence ?? 0;
+  if (p % 100 !== 0) return money(p);
+  return (p / 100).toLocaleString('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
 /** Parses "529", "529.5", "£1,199.00" → pence. Returns null when invalid. */
 export function parseMoneyToPence(input: unknown): number | null {
   if (input === null || input === undefined) return null;

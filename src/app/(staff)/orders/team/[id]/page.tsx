@@ -6,7 +6,7 @@ import { ActionButton } from '@/components/forms';
 import { TeamSetupForm } from '@/components/team-setup-form';
 import { PageHeader } from '@/components/views';
 import { hasRole, requireStaff } from '@/lib/auth';
-import { money } from '@/lib/format';
+import { moneyShort as money } from '@/lib/format';
 import { statusLabel } from '@/lib/status';
 import { appUrl } from '@/lib/tokens';
 import { DEFAULT_TEAM_TERMS, isOpen, londonToday, MAX_TEAM_ITEMS, teamOrderDetail } from '@/lib/services/team-orders';
@@ -30,9 +30,14 @@ export default async function TeamOrderPage({ params }: { params: Promise<{ id: 
         title={team.title}
         sub={`${[team.teamName, team.brand].filter(Boolean).join(' · ')} — ${team.items.map((i) => `${i.product} ${money(i.pricePence)}`).join(', ')}${team.namePricePence ? `; name +${money(team.namePricePence)} each` : ''}`}
         actions={
-          <Link href="/orders/team" className="btn">
-            All team orders
-          </Link>
+          <>
+            <Link href={`/orders/team/${team.id}/print`} className="btn">
+              ⎙ Printable flyer
+            </Link>
+            <Link href="/orders/team" className="btn">
+              All team orders
+            </Link>
+          </>
         }
       />
       <section className="panel">

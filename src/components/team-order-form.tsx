@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { money } from '@/lib/format';
+import { moneyShort as money } from '@/lib/format';
 import { ActionForm, Field, FormMessage, Submit, type BoundAction } from './forms';
 
 type Item = { id: string; product: string; colour: string; pricePence: number; sizes: string[]; image: string | null };
