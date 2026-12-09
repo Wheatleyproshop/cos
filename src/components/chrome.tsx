@@ -5,6 +5,13 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './icons';
 
+/**
+ * Pages at /orders/<word> that a client-side Link would send into the order pop-up
+ * (the @modal/(.)orders/[number] interception treats "team" as an order number → "couldn't find").
+ * These open as a normal page load instead.
+ */
+export const HARD_NAV = new Set(['/orders/suppliers', '/orders/team']);
+
 const NAV = [
   { href: '/', icon: 'overview', label: 'Dashboard' },
   { href: '/orders', icon: 'orders', label: 'All orders' },
@@ -111,14 +118,26 @@ export function Sidebar({
           </span>
         </Link>
         <nav>
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} className={`nav${isActive(n.href) ? ' active' : ''}`} aria-current={isActive(n.href) ? 'page' : undefined} data-label={n.label}>
-              <span className="icon" aria-hidden="true">
-                <Icon name={n.icon} />
-              </span>
-              <span className="navtext">{n.label}</span>
-            </Link>
-          ))}
+          {nav.map((n) => {
+            const props = { className: `nav${isActive(n.href) ? ' active' : ''}`, 'aria-current': isActive(n.href) ? ('page' as const) : undefined, 'data-label': n.label };
+            const inner = (
+              <>
+                <span className="icon" aria-hidden="true">
+                  <Icon name={n.icon} />
+                </span>
+                <span className="navtext">{n.label}</span>
+              </>
+            );
+            return HARD_NAV.has(n.href) ? (
+              <a key={n.href} href={n.href} {...props}>
+                {inner}
+              </a>
+            ) : (
+              <Link key={n.href} href={n.href} {...props}>
+                {inner}
+              </Link>
+            );
+          })}
         </nav>
         <div className="asidebottom">
           <div className="org">{storeName.toUpperCase()}</div>

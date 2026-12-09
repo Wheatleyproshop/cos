@@ -48,9 +48,9 @@ export function OrderBoard({ rows, today, paymentTracking }: { rows: WorkRow[]; 
             {c.key === 'place' && c.rows.length ? (
               <>
                 {' · '}
-                <Link href="/orders/suppliers" className="bc-sheets">
+                <a href="/orders/suppliers" className="bc-sheets">
                   Supplier sheets →
-                </Link>
+                </a>
               </>
             ) : c.key === 'placed' && c.rows.length ? (
               <>

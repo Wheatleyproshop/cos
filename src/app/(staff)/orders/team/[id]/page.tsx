@@ -34,9 +34,9 @@ export default async function TeamOrderPage({ params }: { params: Promise<{ id: 
             <Link href={`/orders/team/${team.id}/print`} className="btn">
               ⎙ Printable flyer
             </Link>
-            <Link href="/orders/team" className="btn">
+            <a href="/orders/team" className="btn">
               All team orders
-            </Link>
+            </a>
           </>
         }
       />
